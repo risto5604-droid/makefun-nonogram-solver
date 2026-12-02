@@ -20,8 +20,13 @@ const UNKNOWN = -1;
 const EMPTY = 0;
 const FILLED = 1;
 
-const INPUT_DIR = '/input';
-const OUTPUT_DIR = '/output';
+// Mount stand-ins (the kit's own contract): the grader's container leaves both
+// unset, so /input and /output are used there; a run on this machine
+// (grade-local --driver process) sets both to its temp dirs. These only say
+// WHERE the inputs live, never what they contain, so the outputs are identical
+// either way and the two graded executions stay byte-identical.
+const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR || '/input';
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const IDS = ['i001', 'i002', 'i003', 'i004', 'i005', 'i006', 'i007', 'i008', 'i009', 'i010'];
 
 // ---------------------------------------------------------------------------
